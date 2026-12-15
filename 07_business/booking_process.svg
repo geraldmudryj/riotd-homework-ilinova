@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="900" viewBox="0 0 1050 900">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34495e"/></marker></defs>
+<rect width="1050" height="900" fill="white"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#20384f">
+<text x="30" y="27" font-size="20" font-weight="bold">Подтверждение консультации - BPMN 2.0</text>
+<rect x="30" y="45" width="990" height="805" fill="#fbfdff" stroke="#34495e" stroke-width="2"/>
+<path d="M 460 45 V 850" stroke="#7b8fa1"/>
+<path d="M 30 75 H 1020" stroke="#7b8fa1"/>
+<text x="225" y="66" font-size="15" font-weight="bold">Студент</text>
+<text x="705" y="66" font-size="15" font-weight="bold">Портал</text>
+<circle cx="250.0" cy="100.0" r="18.0" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="120" y="96.0" text-anchor="middle" font-size="14">Потребность в</text><text x="120" y="114.0" text-anchor="middle" font-size="14">консультации</text>
+<rect x="160" y="150" width="180" height="66" rx="10" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="250.0" y="187.0" text-anchor="middle" font-size="14">Выбрать слот</text>
+<rect x="160" y="260" width="180" height="66" rx="10" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="250.0" y="297.0" text-anchor="middle" font-size="14">Подтвердить выбор</text>
+<rect x="560" y="260" width="180" height="66" rx="10" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="650.0" y="288.0" text-anchor="middle" font-size="14">Проверить условия</text><text x="650.0" y="306.0" text-anchor="middle" font-size="14">записи</text>
+<polygon points="650.0,370 680,400.0 650.0,430 620,400.0" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="650.0" y="405.0" text-anchor="middle" font-size="14">X</text>
+<text x="555" y="391.0" text-anchor="middle" font-size="14">Все условия</text><text x="555" y="409.0" text-anchor="middle" font-size="14">выполнены?</text>
+<rect x="560" y="475" width="180" height="66" rx="10" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="650.0" y="512.0" text-anchor="middle" font-size="14">Создать confirmed</text>
+<rect x="800" y="367" width="180" height="66" rx="10" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="890.0" y="404.0" text-anchor="middle" font-size="14">Подготовить отказ</text>
+<polygon points="650.0,584 670,604.0 650.0,624 630,604.0" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="650.0" y="609.0" text-anchor="middle" font-size="14">X</text>
+<rect x="560" y="670" width="180" height="66" rx="10" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="650.0" y="707.0" text-anchor="middle" font-size="14">Показать результат</text>
+<rect x="160" y="670" width="180" height="66" rx="10" fill="white" stroke="#20384f" stroke-width="2"/>
+<text x="250.0" y="698.0" text-anchor="middle" font-size="14">Ознакомиться с</text><text x="250.0" y="716.0" text-anchor="middle" font-size="14">результатом</text>
+<circle cx="250.0" cy="800.0" r="18.0" fill="white" stroke="#20384f" stroke-width="4"/>
+<text x="250.0" y="836.0" text-anchor="middle" font-size="14">Решение получено</text>
+<polyline points="250,118 250,150" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="250,216 250,260" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="340,293 560,293" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="650,326 650,370" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="650,430 650,475" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="670" y="450.0" text-anchor="middle" font-size="14">Да</text>
+<polyline points="680,400 800,400" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="700" y="420.0" text-anchor="middle" font-size="14">Нет</text>
+<polyline points="650,541 650,584" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="890,433 890,604 670,604" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="650,624 650,670" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="560,703 340,703" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="250,736 250,782" fill="none" stroke="#34495e" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="30" y="882" font-size="12">Ильинова Полина Сергеевна | BR-02...BR-04 | Уведомление не определяет исход записи</text></g></svg>
