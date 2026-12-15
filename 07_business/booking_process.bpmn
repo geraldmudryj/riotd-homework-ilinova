@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_Booking" targetNamespace="https://example.test/consultations/bpmn">
+  <bpmn:collaboration id="Collaboration_Booking">
+    <bpmn:participant id="Pool_Booking" name="Подтверждение консультации" processRef="Process_Booking" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Booking" name="Подтверждение консультации" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="student" name="Студент">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>request</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="portal" name="Портал">
+        <bpmn:flowNodeRef>check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>result</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Потребность в консультации">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="choose" name="Выбрать слот">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="request" name="Подтвердить выбор">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="check" name="Проверить условия записи">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="decision" name="Все условия выполнены?">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="save" name="Создать confirmed">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="reject" name="Подготовить отказ">
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="merge" name="">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="result" name="Показать результат">
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="read" name="Ознакомиться с результатом">
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="end" name="Решение получено">
+      <bpmn:incoming>f11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="choose" name="" />
+    <bpmn:sequenceFlow id="f2" sourceRef="choose" targetRef="request" name="" />
+    <bpmn:sequenceFlow id="f3" sourceRef="request" targetRef="check" name="" />
+    <bpmn:sequenceFlow id="f4" sourceRef="check" targetRef="decision" name="" />
+    <bpmn:sequenceFlow id="f5" sourceRef="decision" targetRef="save" name="Да">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Условия BR-02...BR-04 выполнены</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f6" sourceRef="decision" targetRef="reject" name="Нет">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">Хотя бы одно условие BR-02...BR-04 не выполнено</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f7" sourceRef="save" targetRef="merge" name="" />
+    <bpmn:sequenceFlow id="f8" sourceRef="reject" targetRef="merge" name="" />
+    <bpmn:sequenceFlow id="f9" sourceRef="merge" targetRef="result" name="" />
+    <bpmn:sequenceFlow id="f10" sourceRef="result" targetRef="read" name="" />
+    <bpmn:sequenceFlow id="f11" sourceRef="read" targetRef="end" name="" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Booking">
+    <bpmndi:BPMNPlane id="Plane_Booking" bpmnElement="Collaboration_Booking">
+      <bpmndi:BPMNShape id="Pool_Booking_di" bpmnElement="Pool_Booking" isHorizontal="false">
+        <dc:Bounds x="30" y="45" width="990" height="805" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="student_di" bpmnElement="student" isHorizontal="false">
+        <dc:Bounds x="30" y="45" width="430" height="805" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="portal_di" bpmnElement="portal" isHorizontal="false">
+        <dc:Bounds x="460" y="45" width="560" height="805" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="232" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="choose_di" bpmnElement="choose">
+        <dc:Bounds x="160" y="150" width="180" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="request_di" bpmnElement="request">
+        <dc:Bounds x="160" y="260" width="180" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="check_di" bpmnElement="check">
+        <dc:Bounds x="560" y="260" width="180" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="decision_di" bpmnElement="decision">
+        <dc:Bounds x="620" y="370" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_di" bpmnElement="save">
+        <dc:Bounds x="560" y="475" width="180" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="reject_di" bpmnElement="reject">
+        <dc:Bounds x="800" y="367" width="180" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="merge_di" bpmnElement="merge">
+        <dc:Bounds x="630" y="584" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="result_di" bpmnElement="result">
+        <dc:Bounds x="560" y="670" width="180" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="read_di" bpmnElement="read">
+        <dc:Bounds x="160" y="670" width="180" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_di" bpmnElement="end">
+        <dc:Bounds x="232" y="782" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="250" y="118" />
+        <di:waypoint x="250" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="250" y="216" />
+        <di:waypoint x="250" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="340" y="293" />
+        <di:waypoint x="560" y="293" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="650" y="326" />
+        <di:waypoint x="650" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="650" y="430" />
+        <di:waypoint x="650" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="680" y="400" />
+        <di:waypoint x="800" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="650" y="541" />
+        <di:waypoint x="650" y="584" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="890" y="433" />
+        <di:waypoint x="890" y="604" />
+        <di:waypoint x="670" y="604" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="650" y="624" />
+        <di:waypoint x="650" y="670" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="560" y="703" />
+        <di:waypoint x="340" y="703" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="250" y="736" />
+        <di:waypoint x="250" y="782" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
